@@ -1,0 +1,10 @@
+PostCSS File:CustomMediaEmpty.pcss
+  CssRoot(ROOT)
+    PostCssCustomMediaAtRuleImpl(POST_CSS_CUSTOM_MEDIA_RULE)
+      PsiElement(POST_CSS_CUSTOM_MEDIA_SYM)('@custom-media')
+      PsiWhiteSpace(' ')
+      PostCssCustomMediaImpl(POST_CSS_CUSTOM_MEDIA)
+        PsiElement(IDENTIFIER)('--my-media')
+      CssMediaQueryList(MEDIA_QUERY_LIST)
+        <empty list>
+      PsiElement(SEMICOLON)(';')

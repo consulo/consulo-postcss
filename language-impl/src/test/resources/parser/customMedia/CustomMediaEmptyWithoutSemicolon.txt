@@ -1,0 +1,10 @@
+PostCSS File:CustomMediaEmptyWithoutSemicolon.pcss
+  CssRoot(ROOT)
+    PostCssCustomMediaAtRuleImpl(POST_CSS_CUSTOM_MEDIA_RULE)
+      PsiElement(POST_CSS_CUSTOM_MEDIA_SYM)('@custom-media')
+      PsiErrorElement:[consulo.css.CssLocalize@expected.identifier]
+        <empty list>
+      CssMediaQueryList(MEDIA_QUERY_LIST)
+        <empty list>
+      PsiErrorElement:[consulo.css.CssLocalize@expected.semicolon]
+        <empty list>

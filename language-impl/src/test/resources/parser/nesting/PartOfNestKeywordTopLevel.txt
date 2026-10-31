@@ -1,0 +1,4 @@
+PostCSS File:PartOfNestKeywordTopLevel.pcss
+  CssRoot(ROOT)
+    CssAtRuleImpl(AT_RULE)
+      PsiElement(AT_KEYWORD)('@n')

@@ -1,0 +1,12 @@
+PostCSS File:PartOfNestKeywordInsidePageAtRule.pcss
+  CssRoot(ROOT)
+    CssAtRuleImpl(AT_RULE)
+      PsiElement(PAGE_KEYWORD)('@page')
+      PsiWhiteSpace(' ')
+      CssBlock(BLOCK)
+        PsiElement(LBRACE)('{')
+        PsiWhiteSpace('\n  ')
+        CssAtRuleImpl(AT_RULE)
+          PsiElement(AT_KEYWORD)('@n')
+        PsiWhiteSpace('\n')
+        PsiElement(RBRACE)('}')

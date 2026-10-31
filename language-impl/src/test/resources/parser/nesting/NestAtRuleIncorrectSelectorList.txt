@@ -1,0 +1,21 @@
+PostCSS File:NestAtRuleIncorrectSelectorList.pcss
+  CssRoot(ROOT)
+    PostCssNestImpl(POST_CSS_NEST)
+      PsiElement(POST_CSS_NEST_SYM)('@nest')
+      PsiWhiteSpace(' ')
+      CssSelectorListImpl(SELECTOR_LIST)
+        CssSelectorImpl(SELECTOR)
+          CssSimpleSelectorImpl(SIMPLE_SELECTOR)
+            PsiElement(IDENTIFIER)('p')
+            CssSelectorSuffixListImpl(SELECTOR_SUFFIX_LIST)
+              <empty list>
+        PsiErrorElement:[consulo.css.CssLocalize@expected.comma]
+          <empty list>
+        PsiWhiteSpace(' ')
+        PsiErrorElement:[consulo.css.CssLocalize@unexpected.token]
+          PsiElement(POST_CSS_NEST_SYM)('@nest')
+      PsiWhiteSpace(' ')
+      CssBlock(BLOCK)
+        PsiElement(LBRACE)('{')
+        PsiWhiteSpace('\n\n')
+        PsiElement(RBRACE)('}')

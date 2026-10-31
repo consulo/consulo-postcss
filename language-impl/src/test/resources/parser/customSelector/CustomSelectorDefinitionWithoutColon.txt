@@ -1,0 +1,22 @@
+PostCSS File:CustomSelectorDefinitionWithoutColon.pcss
+  CssRoot(ROOT)
+    PostCssCustomSelectorAtRuleImpl(POST_CSS_CUSTOM_SELECTOR_RULE)
+      PsiElement(POST_CSS_CUSTOM_SELECTOR_SYM)('@custom-selector')
+      PsiWhiteSpace(' ')
+      PostCssCustomSelectorImpl(POST_CSS_CUSTOM_SELECTOR)
+        PsiElement(IDENTIFIER)('--button')
+      PsiWhiteSpace(' ')
+      CssSelectorListImpl(SELECTOR_LIST)
+        CssSelectorImpl(SELECTOR)
+          CssSimpleSelectorImpl(SIMPLE_SELECTOR)
+            PsiElement(IDENTIFIER)('button')
+            CssSelectorSuffixListImpl(SELECTOR_SUFFIX_LIST)
+              <empty list>
+        PsiElement(COMMA)(',')
+        PsiWhiteSpace(' ')
+        CssSelectorImpl(SELECTOR)
+          CssSimpleSelectorImpl(SIMPLE_SELECTOR)
+            PsiElement(SELECTOR_CLASS)('.button')
+            CssSelectorSuffixListImpl(SELECTOR_SUFFIX_LIST)
+              <empty list>
+      PsiElement(SEMICOLON)(';')

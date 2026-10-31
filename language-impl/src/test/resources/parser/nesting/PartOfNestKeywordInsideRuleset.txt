@@ -1,0 +1,17 @@
+PostCSS File:PartOfNestKeywordInsideRuleset.pcss
+  CssRoot(ROOT)
+    CssRule(RULE)
+      CssSelectorListImpl(SELECTOR_LIST)
+        CssSelectorImpl(SELECTOR)
+          CssSimpleSelectorImpl(SIMPLE_SELECTOR)
+            PsiElement(IDENTIFIER)('h1')
+            CssSelectorSuffixListImpl(SELECTOR_SUFFIX_LIST)
+              <empty list>
+      PsiWhiteSpace(' ')
+      CssBlock(BLOCK)
+        PsiElement(LBRACE)('{')
+        PsiWhiteSpace('\n  ')
+        CssAtRuleImpl(AT_RULE)
+          PsiElement(AT_KEYWORD)('@n')
+        PsiWhiteSpace('\n')
+        PsiElement(RBRACE)('}')

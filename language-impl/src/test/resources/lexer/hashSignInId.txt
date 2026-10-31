@@ -1,0 +1,4 @@
+SHARP ('#')
+IDENTIFIER ('&id')
+LBRACE ('{')
+RBRACE ('}')

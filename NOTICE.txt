@@ -1,0 +1,5 @@
+Parts of this plugin are ported from the PostCSS plugin in JetBrains intellij-plugins
+(https://github.com/JetBrains/intellij-plugins/tree/master/postcss). Apache License 2.0.
+Copyright 2000-2026 JetBrains s.r.o. and contributors.
+
+The plugin and file icons come from the same source. Apache License 2.0.

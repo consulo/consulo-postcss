@@ -1,0 +1,136 @@
+plugin.name:
+  text: PostCSS
+filetype.postcss.description:
+  text: "PostCSS style sheet"
+color.settings.postcss.name:
+  text: "PostCSS"
+dialect.display.name:
+  text: "PostCSS"
+annotator.nested.selector.doesnt.starts.with.ampersand.error:
+  text: "Nested ruleset selector should start with '&'"
+annotator.nested.selector.doesnt.have.ampersand.error:
+  text: "Nested ruleset selector should contain '&'"
+annotator.nested.selector.list.doesnt.have.nest.at.rule.error:
+  text: "Nested ruleset selector should start with '@nest'"
+annotator.normal.selector.contains.direct.nesting.selector:
+  text: "Top level ruleset selector should not contain '&'"
+annotator.normal.selector.contains.nest:
+  text: "Top level ruleset selector should not contain '@nest'"
+annotator.custom.selector.name.should.start.with:
+  text: "Custom selector name should start with ':--'"
+annotator.custom.selector.name.should.not.be.empty:
+  text: "Custom selector name should not be empty"
+annotator.custom.selector.name.expected:
+  text: "Custom selector name expected"
+annotator.custom.selector.at.rule.should.contain.selector.list:
+  text: "Custom selector at-rule should contain selector list"
+annotator.media.query.range.operators.should.have.equal.direction:
+  text: "Media query range operators should have the same direction"
+annotator.equal.operator.is.not.allowed.in.this.context:
+  text: "Equal operator is not allowed in this context"
+annotator.custom.media.name.should.start.with:
+  text: "Custom media name should start with '--'"
+annotator.custom.media.name.should.not.be.empty:
+  text: "Custom media name should not be empty"
+annotator.add.ampersand.quickfix.name:
+  text: "Add '&' to selector"
+annotator.add.at.rule.nest.quickfix.name:
+  text: "Add '@nest' to selector"
+annotator.delete.ampersand.quickfix.name:
+  text: "Delete '&'"
+annotator.delete.at.rule.nest.quickfix.name:
+  text: "Delete '@nest'"
+annotator.add.prefix.to.custom.selector.quickfix.name:
+  text: "Add ':--' to custom selector"
+annotator.add.prefix.to.custom.media.quickfix.name:
+  text: "Add '--' to custom media"
+inspections.group.name:
+  text: "PostCSS"
+inspections.nesting.problems.name:
+  text: "Invalid nested rule"
+inspections.custom.selector.problems.name:
+  text: "Invalid custom selector"
+inspections.media.query.range.problems.name:
+  text: "Invalid media query range"
+inspections.custom.media.problems.name:
+  text: "Invalid custom media"
+inspections.unresolved.module.value.reference:
+  text: "Unresolved CSS module value"
+find.usages.element.type.custom.selector:
+  text: "custom selector"
+find.usages.element.type.custom.media:
+  text: "custom media"
+find.usages.element.type.simple.var:
+  text: "variable"
+custom.selector.label:
+  text: "Custom selector"
+postcss.operators:
+  text: "Operators"
+postcss.custom.media.query:
+  text: "Custom media query"
+postcss.ampersand:
+  text: "Ampersand"
+postcss.settings.comment.message:
+  text: "Line comment style:"
+postcss.settings.comment.inline:
+  text: "// c&omment"
+postcss.settings.comment.block:
+  text: "/* &comment */"
+postcss.settings.tab:
+  text: "PostCSS"
+inspections.unresolved.variable:
+  text: "Cannot find variable {0}"
+parsing.error.term.expected:
+  text: "Term expected"
+css.attribute.name:
+  text: "Attribute name"
+css.bad.character:
+  text: "Bad character"
+css.braces:
+  text: "Braces"
+css.brackets:
+  text: "Brackets"
+css.class.name:
+  text: "Class name"
+css.colon:
+  text: "Colon"
+css.color:
+  text: "Color"
+css.comma:
+  text: "Comma"
+css.comment:
+  text: "Comment"
+css.dot:
+  text: "Dot"
+css.function:
+  text: "Function"
+css.id.selector:
+  text: "ID selector"
+css.identifier:
+  text: "Identifier"
+css.important:
+  text: "!important"
+css.keyword:
+  text: "Keyword"
+css.number:
+  text: "Number"
+css.parenthesis:
+  text: "Parentheses"
+css.property.name:
+  text: "Property name"
+css.property.value:
+  text: "Property value"
+css.pseudo.selector:
+  text: "Pseudo selector"
+css.semicolon:
+  text: "Semicolon"
+css.string:
+  text: "String"
+css.tag.name:
+  text: "Tag name"
+css.unicode.range:
+  text: "Unicode range"
+css.unit:
+  text: "Unit"
+css.url:
+  text: "URL"
