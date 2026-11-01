@@ -9,7 +9,7 @@ import org.intellij.plugins.postcss.PostCssLanguage;
 import org.jspecify.annotations.Nullable;
 
 /**
- * JetBrains shows the line comment style option (PostCssStylePanel) inside the CSS code style page, which consulo-css doesn't have.
+ * The PostCSS code style settings: the line comment style option, which the consulo-css code style page doesn't have.
  */
 @ExtensionImpl
 public class PostCssStyleSettingsProvider extends LanguageCodeStyleSettingsProvider {

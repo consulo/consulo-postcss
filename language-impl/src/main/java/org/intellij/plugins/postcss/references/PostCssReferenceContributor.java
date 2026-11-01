@@ -43,7 +43,7 @@ public class PostCssReferenceContributor extends PsiReferenceContributor {
             if (parent instanceof PsiXStyleSheetSelectorPseudoClass && parent.getText().startsWith(":--")) {
                 return new PsiReference[]{new PostCssCustomSelectorReference(element)};
             }
-            // JetBrains: a CssMediaFeature consisting of the single "--name" token; consulo-css keeps media queries flat,
+            // a media feature consisting of the single "--name" token; consulo-css keeps media queries flat,
             // so the token must be the only thing inside its parentheses
             if (parent instanceof CssMediaQueryList
                 && element.getText().startsWith("--")

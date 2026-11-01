@@ -10,9 +10,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * Port of JetBrains' PostCssRenameTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 // consulo-it binds no ScratchFileService, which the indent helper asks for (logged by the extension point) when a PSI change saves whitespace info
 @AllowLogError("consulo.component.extension.ExtensionPoint")

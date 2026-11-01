@@ -1,9 +1,9 @@
 /*
- * PostCSS lexer: the consulo-css lexer plus the PostCSS tokens of JetBrains' postcss.flex
- * (@nest, @custom-selector, @custom-media, // comments, $simple-variables).
+ * PostCSS lexer: the consulo-css lexer plus the PostCSS tokens (@nest, @custom-selector, @custom-media, // comments,
+ * $simple-variables).
  *
  * Unlike CSS, "$" starts a simple variable and is not part of identifiers, and "&" glued to name characters is part of
- * the identifier ("&-item", ".in&tro", "[&d]"), like JetBrains' PostCssParser.addIdentOrAmpersandOrError() does.
+ * the identifier ("&-item", ".in&tro", "[&d]").
  */
 package org.intellij.plugins.postcss.lexer;
 

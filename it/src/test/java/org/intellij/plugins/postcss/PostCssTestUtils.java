@@ -33,7 +33,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Helpers replacing the parts of JetBrains' light fixture that consulo-it doesn't provide. consulo-it binds no
+ * Helpers for the fixture operations that consulo-it doesn't provide. consulo-it binds no
  * PsiSearchHelper and cannot run RenameProcessor, so find usages counts the references of the project files that point
  * to the element, and rename does what RenameProcessor does: renames the element and every reference to it.
  */
@@ -45,7 +45,7 @@ public final class PostCssTestUtils {
 
     /**
      * consulo-it loads no localize library, so problem descriptions are the ids of their keys
-     * ({@code consulo.postcss.PostCssLocalize@annotator.custom.media.name.should.not.be.empty}). JetBrains' test data
+     * ({@code consulo.postcss.PostCssLocalize@annotator.custom.media.name.should.not.be.empty}). The test data
      * expects texts; this turns every {@code descr="text"} with a known text into the id of its key.
      */
     public static String toLocalizeKeyIds(String markedUpText) throws IOException {
@@ -98,7 +98,7 @@ public final class PostCssTestUtils {
     }
 
     /**
-     * JetBrains: TargetElementUtil.findTargetElement(editor, ELEMENT_NAME_ACCEPTED | REFERENCED_ELEMENT_ACCEPTED).
+     * The element referenced at the caret, or the named element at the caret.
      */
     public static PsiElement findTargetElement(CodeInsightTestFixture fixture) {
         PsiReference reference = findReference(fixture);
@@ -117,7 +117,7 @@ public final class PostCssTestUtils {
     }
 
     /**
-     * JetBrains: TargetElementUtil.findReference(editor) - the reference at the caret, or right before it ("$foo<caret>").
+     * The reference at the caret, or right before it ("$foo<caret>").
      */
     public static @Nullable PsiReference findReference(CodeInsightTestFixture fixture) {
         int offset = fixture.getExpectedHighlightingData().getCaretOffset();
@@ -137,7 +137,7 @@ public final class PostCssTestUtils {
     }
 
     /**
-     * JetBrains: myFixture.findUsages(element)
+     * The references of the project files that point to the element.
      */
     public static List<PsiReference> findUsages(Project project, PsiElement target) {
         return ReadAction.compute(() -> {
@@ -160,7 +160,7 @@ public final class PostCssTestUtils {
     }
 
     /**
-     * JetBrains: myFixture.renameElementAtCaret(newName) / testRename()
+     * Renames the element at the caret and every reference to it.
      */
     public static void rename(CodeInsightTestFixture fixture, String newName) {
         Project project = fixture.getProject();

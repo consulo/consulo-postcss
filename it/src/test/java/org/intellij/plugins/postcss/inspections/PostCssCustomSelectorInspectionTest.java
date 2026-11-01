@@ -7,9 +7,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-/**
- * Port of JetBrains' PostCssCustomSelectorInspectionTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssCustomSelectorInspectionTest {
 
@@ -39,7 +36,7 @@ public class PostCssCustomSelectorInspectionTest {
     }
 
     @Test
-    @Disabled("expects JetBrains' closed CssInvalidPseudoSelectorInspection (pseudo selector descriptors), which consulo-css doesn't have")
+    @Disabled("expects a CssInvalidPseudoSelectorInspection (pseudo selector descriptors), which consulo-css doesn't have")
     public void testCustomSelectorWithoutDashes(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "customSelectorWithoutDashes");
     }
@@ -60,7 +57,7 @@ public class PostCssCustomSelectorInspectionTest {
     }
 
     @Test
-    @Disabled("expects JetBrains' closed CssInvalidPseudoSelectorInspection (pseudo selector descriptors), which consulo-css doesn't have")
+    @Disabled("expects a CssInvalidPseudoSelectorInspection (pseudo selector descriptors), which consulo-css doesn't have")
     public void testUnknownCustomSelectorName(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "unknownCustomSelectorName");
     }

@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
- * Port of JetBrains' PostCssLexerTest. The expected token dumps are Consulo's own (the token types are consulo-css ones):
+ * The expected token dumps are Consulo's own (the token types are consulo-css ones):
  * a missing {@code .txt} is written from the current output and the test fails once.
  */
 public class PostCssLexerTest {
@@ -76,7 +76,7 @@ public class PostCssLexerTest {
     }
 
     /**
-     * JetBrains' LexerTestCase.printTokens format: {@code TYPE ('text')} per token.
+     * The LexerTestCase.printTokens format: {@code TYPE ('text')} per token.
      */
     private static String printTokens(Lexer lexer, CharSequence text) {
         StringBuilder result = new StringBuilder();

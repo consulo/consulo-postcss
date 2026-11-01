@@ -14,8 +14,7 @@ import org.intellij.plugins.postcss.completion.handler.PostCssOneLineAtRuleInser
 import org.intellij.plugins.postcss.psi.PostCssPsiUtil;
 
 /**
- * JetBrains also registers the closed CSS tag and property-name completion providers for PostCSS here;
- * property names come from consulo-css's own completion contributor.
+ * Completes the PostCSS at-rule keywords; property names come from consulo-css's own completion contributor.
  */
 @ExtensionImpl
 public final class PostCssDumbAwareCompletionContributor extends CompletionContributor implements DumbAware {
@@ -33,7 +32,6 @@ public final class PostCssDumbAwareCompletionContributor extends CompletionContr
         }
     }
 
-    // JetBrains: CssCompletionUtil.lookupForKeyword()
     private static LookupElementBuilder lookupForKeyword(String keyword) {
         return LookupElementBuilder.create(keyword).withLookupString(keyword.substring(1)).bold().withInsertHandler(ONE_LINE_STATEMENT_HANDLER);
     }

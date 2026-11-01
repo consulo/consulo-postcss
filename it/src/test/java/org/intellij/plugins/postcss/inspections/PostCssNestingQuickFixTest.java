@@ -6,9 +6,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-/**
- * Port of JetBrains' PostCssNestingQuickFixTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssNestingQuickFixTest {
 
@@ -43,25 +40,25 @@ public class PostCssNestingQuickFixTest {
     }
 
     @Test
-    @Disabled("JetBrains reformats the changed PSI after the fix (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper, so it is not reformatted")
+    @Disabled("the fix needs a reformat of the changed PSI (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper")
     public void testDeleteAmpersandFromAttribute(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "deleteAmpersandFromAttribute", "Delete '&'");
     }
 
     @Test
-    @Disabled("JetBrains reformats the changed PSI after the fix (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper, so it is not reformatted")
+    @Disabled("the fix needs a reformat of the changed PSI (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper")
     public void testDeleteNest(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "deleteNest", "Delete '@nest'");
     }
 
     @Test
-    @Disabled("JetBrains reformats the changed PSI after the fix (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper, so it is not reformatted")
+    @Disabled("the fix needs a reformat of the changed PSI (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper")
     public void testAddAmpersand(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "addAmpersand", "Add '&' to selector");
     }
 
     @Test
-    @Disabled("JetBrains reformats the changed PSI after the fix (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper, so it is not reformatted")
+    @Disabled("the fix needs a reformat of the changed PSI (PostprocessReformattingAspect); consulo-it has no CodeStyleInternalHelper")
     public void testAddNest(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "addNest", "Add '@nest' to selector");
     }

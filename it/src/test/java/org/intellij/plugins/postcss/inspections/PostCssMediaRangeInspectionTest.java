@@ -7,14 +7,11 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-/**
- * Port of JetBrains' PostCssMediaRangeInspectionTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssMediaRangeInspectionTest {
 
     @Test
-    @Disabled("expects JetBrains' media feature parsing (Identifier expected inside a range); consulo-css keeps media queries flat")
+    @Disabled("expects media feature parsing (Identifier expected inside a range); consulo-css keeps media queries flat")
     public void testIncorrectMediaRange(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "incorrectMediaRange");
     }

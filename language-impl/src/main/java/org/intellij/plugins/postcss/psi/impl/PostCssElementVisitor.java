@@ -8,7 +8,7 @@ import org.intellij.plugins.postcss.psi.PostCssSimpleVariable;
 import org.intellij.plugins.postcss.psi.PostCssSimpleVariableDeclaration;
 
 /**
- * JetBrains' visitor extends the closed CssElementVisitor; the CSS visits used by PostCSS inspections are dispatched here.
+ * Dispatches the CSS visits used by PostCSS inspections.
  */
 public abstract class PostCssElementVisitor extends PsiElementVisitor {
     @Override

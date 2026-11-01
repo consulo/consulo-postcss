@@ -9,9 +9,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-/**
- * Port of JetBrains' PostCssNestingInspectionTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssNestingInspectionTest {
 
@@ -146,7 +143,7 @@ public class PostCssNestingInspectionTest {
     }
 
     @Test
-    @Disabled("expects JetBrains' closed CssUnknownTargetInspection (unknown HTML element), which consulo-css doesn't have")
+    @Disabled("expects a CssUnknownTargetInspection (unknown HTML element), which consulo-css doesn't have")
     public void testSimpleSelectorWithoutNestedRuleset(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "simpleSelectorWithoutNestedRuleset");
     }

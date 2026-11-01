@@ -12,7 +12,7 @@ public interface PostCssSimpleVariableDeclaration extends PsiNameIdentifierOwner
     PsiElement getNameIdentifier();
 
     /**
-     * Value parts after the colon (JetBrains: {@code CssTermList getInitializer()}).
+     * Value parts after the colon.
      */
     PsiXStyleSheetPropertyValuePart[] getInitializer();
 }

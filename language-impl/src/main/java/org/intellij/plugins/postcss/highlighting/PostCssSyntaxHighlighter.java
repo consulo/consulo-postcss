@@ -18,9 +18,8 @@ import java.util.Map;
 import static consulo.colorScheme.TextAttributesKey.createTextAttributesKey;
 
 /**
- * JetBrains' keys fall back to the closed CssHighlighter keys; here they fall back to {@link XStyleSheetColors}
- * or to the default language colors. The context-sensitive PostCssHighlightingLexer (based on the closed CssHighlighterLexer)
- * is replaced by {@link PostCssLexer}; property, tag, class and id names are colored by the stylesheet annotator.
+ * The keys fall back to {@link XStyleSheetColors} or to the default language colors. The tokens come from
+ * {@link PostCssLexer}; property, tag, class and id names are colored by the stylesheet annotator.
  */
 public class PostCssSyntaxHighlighter extends SyntaxHighlighterBase {
     private static final Map<IElementType, TextAttributesKey> mapping;
@@ -56,14 +55,14 @@ public class PostCssSyntaxHighlighter extends SyntaxHighlighterBase {
     public static final TextAttributesKey BAD_CHARACTER = createTextAttributesKey("POST_CSS_BAD_CHARACTER", StandardTextAttributesKeys.BAD_CHARACTER);
     public static final TextAttributesKey AMPERSAND = createTextAttributesKey("POST_CSS_AMPERSAND", XStyleSheetColors.KEYWORD);
 
-    // JetBrains: CssElementTypes.OPERATORS
+    // operator tokens
     private static final TokenSet OPERATOR_TOKENS = TokenSet.create(
         CssTokens.PLUS, CssTokens.GT, CssTokens.GT_GT_GT, CssTokens.LT, CssTokens.TILDE, CssTokens.ASTERISK, CssTokens.EQ,
         CssTokens.TILDE_EQ, CssTokens.MUL_EQ, CssTokens.OR_EQ, CssTokens.XOR_EQ, CssTokens.DOL_EQ, CssTokens.PIPE, CssTokens.SLASH,
         CssTokens.PERC
     );
 
-    // JetBrains: CSS_KEYWORD (at-rule keywords)
+    // at-rule keywords
     private static final TokenSet CSS_KEYWORDS = TokenSet.create(
         CssTokens.AT_KEYWORD, CssTokens.MEDIA_KEYWORD, CssTokens.IMPORT_KEYWORD, CssTokens.CHARSET_KEYWORD, CssTokens.NAMESPACE_KEYWORD,
         CssTokens.FONT_FACE_KEYWORD, CssTokens.KEYFRAMES_KEYWORD, CssTokens.PAGE_KEYWORD

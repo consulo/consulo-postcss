@@ -28,12 +28,11 @@ import org.intellij.plugins.postcss.lexer.PostCssTokenTypes;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Port of JetBrains' PostCssParser onto the consulo-css parser.
+ * The PostCSS parser on top of the consulo-css parser.
  * <p>
- * JetBrains' parser extends the closed CssParser2; here the same PostCSS constructs are parsed through the
- * {@link CssParser} hooks. Standard CSS nesting ({@code &}, nested rules, relative selectors) and media ranges are
- * handled by {@link CssParser} itself, which also replaces JetBrains' ruleset-vs-declaration lookahead
- * ({@code tryToParseRuleset}).
+ * The PostCSS constructs are parsed through the {@link CssParser} hooks. Standard CSS nesting ({@code &}, nested
+ * rules, relative selectors) and media ranges are handled by {@link CssParser} itself, which also decides between a
+ * ruleset and a declaration.
  */
 public final class PostCssParser extends CssParser {
     @Override
@@ -45,7 +44,6 @@ public final class PostCssParser extends CssParser {
             || super.parseRootItem(builder);
     }
 
-    // JetBrains: parseSingleDeclarationInBlock()
     @Override
     protected boolean parseBlockItem(PsiBuilder builder) {
         // Nesting
@@ -55,7 +53,6 @@ public final class PostCssParser extends CssParser {
         return super.parseBlockItem(builder);
     }
 
-    // JetBrains: isSimpleSelectorStart() + parseSimpleSelector()
     @Override
     protected boolean parseSimpleSelector(PsiBuilder builder) {
         if (builder.getTokenType() == PostCssTokenTypes.POST_CSS_SIMPLE_VARIABLE_TOKEN) {
@@ -65,12 +62,12 @@ public final class PostCssParser extends CssParser {
             return true;
         }
 
-        // JetBrains: addIdentOrAmpersandOrError() - "&" glued to names is part of the identifier, done by _PostCssLexer
+        // "&" glued to names is part of the identifier, done by _PostCssLexer
 
         return super.parseSimpleSelector(builder);
     }
 
-    // JetBrains: parseSingleDeclarationInBlock() accepts declarations in at-rule blocks
+    // declarations are accepted in at-rule blocks
     @Override
     protected boolean isDeclarationAllowedInMediaBlock() {
         return true;
@@ -84,7 +81,7 @@ public final class PostCssParser extends CssParser {
         PsiBuilder.Marker variableDeclaration = builder.mark();
         parseSimpleVariable(builder);
         expect(builder, COLON, CssLocalize.expectedColon());
-        // JetBrains: parseTermList(true, POST_CSS_SIMPLE_VARIABLE_TOKEN) - the value ends where the next variable declaration starts
+        // the value ends where the next variable declaration starts
         if (builder.getTokenType() == SEMICOLON || builder.eof() || isDialectPropertyValueEnd(builder)) {
             builder.error(PostCssLocalize.parsingErrorTermExpected());
         }
@@ -108,7 +105,6 @@ public final class PostCssParser extends CssParser {
         term.done(PostCssElementTypes.POST_CSS_SIMPLE_VARIABLE);
     }
 
-    // JetBrains: parsePropertyOfDeclaration()
     @Override
     protected void parsePropertyName(PsiBuilder builder) {
         if (builder.getTokenType() == IDENTIFIER && builder.rawLookup(1) == PostCssTokenTypes.POST_CSS_SIMPLE_VARIABLE_TOKEN) {
@@ -120,7 +116,6 @@ public final class PostCssParser extends CssParser {
         }
     }
 
-    // JetBrains: _parseTerm()
     @Override
     protected boolean parseDialectPropertyValuePart(PsiBuilder builder) {
         // "-" is lexed as an identifier by the consulo-css lexer
@@ -139,7 +134,7 @@ public final class PostCssParser extends CssParser {
         return super.parseDialectPropertyValuePart(builder);
     }
 
-    // JetBrains: _parseTerm() is also used for function arguments
+    // the same terms are allowed in function arguments
     @Override
     protected boolean parseDialectParameterPart(PsiBuilder builder) {
         boolean minus = builder.getTokenType() == IDENTIFIER
@@ -195,8 +190,7 @@ public final class PostCssParser extends CssParser {
     }
 
     /**
-     * JetBrains: CssParser2.parseSelectorList() - selectors separated by commas, stops at the first token that can't
-     * start a selector (left to the statement end).
+     * Selectors separated by commas, stops at the first token that can't start a selector (left to the statement end).
      */
     private void parseSelectorList(PsiBuilder builder) {
         PsiBuilder.Marker selectorList = builder.mark();
@@ -239,9 +233,8 @@ public final class PostCssParser extends CssParser {
     }
 
     /**
-     * JetBrains: addSemicolonOrError() - a token that can't continue the statement is reported as unexpected, and the
-     * missing semicolon before it unless a semicolon follows it; a missing semicolon before the next statement is
-     * reported at the end of the line.
+     * A token that can't continue the statement is reported as unexpected, and the missing semicolon before it unless a
+     * semicolon follows it; a missing semicolon before the next statement is reported at the end of the line.
      */
     private void addSemicolonOrError(PsiBuilder builder) {
         if (optional(builder, SEMICOLON)) {

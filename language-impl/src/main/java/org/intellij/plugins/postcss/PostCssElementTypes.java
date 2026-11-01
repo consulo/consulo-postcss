@@ -18,7 +18,7 @@ import org.intellij.plugins.postcss.psi.impl.PostCssSimpleVariableImpl;
 public interface PostCssElementTypes {
     IStubFileElementType POST_CSS_FILE = new PostCssFileElementType();
 
-    // JetBrains: CssStylesheetLazyElementType - PostCSS embedded into HTML (<style type="text/postcss">)
+    // PostCSS embedded into HTML (<style type="text/postcss">)
     CssStylesheetLazyElementType POST_CSS_LAZY_STYLESHEET = new CssStylesheetLazyElementType("POST_CSS_LAZY_STYLESHEET", PostCssLanguage.INSTANCE) {
         @Override
         protected Lexer createLexer() {

@@ -8,7 +8,7 @@ import consulo.ui.image.Image;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Replacement of JetBrains' {@code AtRulePresentation}: "@" + presentable text of an at-rule.
+ * The "@" + presentable text of an at-rule.
  */
 final class PostCssAtRulePresentation implements ItemPresentation {
     private final PsiElement myAtRule;

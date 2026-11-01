@@ -94,7 +94,7 @@ public final class PostCssPsiUtil {
     }
 
     /**
-     * Comparison operators of a media query (JetBrains: of a {@code CssMediaFeature}).
+     * Comparison operators of a media query.
      */
     public static List<? extends PsiElement> findAllComparisonOperators(@Nullable PsiElement mediaFeature) {
         return SyntaxTraverser.psiTraverser(mediaFeature).filter(PostCssPsiUtil::isComparisonOperator).toList();

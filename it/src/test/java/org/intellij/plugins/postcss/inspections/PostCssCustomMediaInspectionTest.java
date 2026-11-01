@@ -7,9 +7,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-/**
- * Port of JetBrains' PostCssCustomMediaInspectionTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssCustomMediaInspectionTest {
 
@@ -39,13 +36,13 @@ public class PostCssCustomMediaInspectionTest {
     }
 
     @Test
-    @Disabled("expects JetBrains' closed CssUnknownMediaFeatureInspection (media feature descriptors), which consulo-css doesn't have")
+    @Disabled("expects a CssUnknownMediaFeatureInspection (media feature descriptors), which consulo-css doesn't have")
     public void testMediaFeatureCustomIncorrect(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "mediaFeatureCustomIncorrect");
     }
 
     @Test
-    @Disabled("expects JetBrains' closed CssUnknownMediaFeatureInspection (media feature descriptors), which consulo-css doesn't have")
+    @Disabled("expects a CssUnknownMediaFeatureInspection (media feature descriptors), which consulo-css doesn't have")
     public void testMediaFeatureCustomNotDefined(CodeInsightTestFixture fixture) throws Exception {
         doTest(fixture, "mediaFeatureCustomNotDefined");
     }

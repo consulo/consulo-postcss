@@ -41,12 +41,11 @@ import java.util.Set;
 import static consulo.language.pattern.PlatformPatterns.psiElement;
 
 /**
- * JetBrains completes custom selectors through the closed pseudo-selector completion of the CSS plugin, fed by
- * PostCssElementDescriptorProvider; consulo-css has no pseudo-selector completion, so they are added here directly.
+ * consulo-css has no pseudo-selector completion, so custom selectors are completed here directly.
  */
 @ExtensionImpl
 public class PostCssCompletionContributor extends CompletionContributor {
-    // JetBrains: CssCompletionUtil.CSS_PSEUDO_SELECTOR_PRIORITY
+    // the priority of pseudo-selector lookups
     private static final int CSS_PSEUDO_SELECTOR_PRIORITY = 10;
 
     public PostCssCompletionContributor() {
@@ -93,7 +92,6 @@ public class PostCssCompletionContributor extends CompletionContributor {
         }
     }
 
-    // JetBrains: PostCssElementDescriptorProvider.getAllPseudoSelectorDescriptors() + PostCssCustomSelectorDescriptor
     private static void addVariantsForCustomSelector(CompletionParameters parameters, CompletionResultSet result) {
         PsiElement position = parameters.getPosition();
         if (!PostCssPsiUtil.isInsidePostCss(position)) {

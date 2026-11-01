@@ -12,7 +12,7 @@ import consulo.localize.LocalizeValue;
 import consulo.project.Project;
 
 /**
- * Replacement of JetBrains' closed {@code CssAddPrefixQuickFix}: prefixes the problem range of the parent at-rule,
+ * Prefixes the problem range of the parent at-rule,
  * keeping the part of the prefix already typed (":-name" -> ":--name").
  */
 public class CssAddPrefixQuickFix implements LocalQuickFix {

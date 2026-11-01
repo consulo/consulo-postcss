@@ -17,7 +17,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Port of JetBrains' PostCssQuickFixTest: configureByFile, findSingleIntention(message), launchAction,
+ * Runs a PostCSS quick fix test: configureByFile, findSingleIntention(message), launchAction,
  * checkResultByFile(..._after.pcss). consulo-it has no editor, so the fixes registered on the highlighting at the caret
  * are invoked directly (inspection fixes are QuickFixWrapper, which doesn't use the editor).
  */

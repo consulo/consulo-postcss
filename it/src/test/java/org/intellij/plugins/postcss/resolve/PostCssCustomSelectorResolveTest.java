@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Port of JetBrains' PostCssCustomSelectorResolveTest (and PostCssResolveTest); testInline is in PostCssInlineResolveTest.
+ * testInline is in PostCssInlineResolveTest.
  */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssCustomSelectorResolveTest {

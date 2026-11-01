@@ -9,8 +9,8 @@ import consulo.xml.language.XMLLanguage;
 import org.intellij.plugins.postcss.lexer.PostCssTokenTypes;
 
 /**
- * JetBrains registers PostCssSyntaxHighlighter as the embedded token highlighter. The CSS tokens of an embedded PostCSS
- * stylesheet are highlighted by consulo-css' embedded highlighter, so only the PostCSS tokens are mapped here.
+ * The CSS tokens of an embedded PostCSS stylesheet are highlighted by consulo-css' embedded highlighter, so only the
+ * PostCSS tokens are mapped here.
  */
 @ExtensionImpl
 public class PostCssEmbeddedTokenHighlighter implements EmbeddedTokenHighlighter {

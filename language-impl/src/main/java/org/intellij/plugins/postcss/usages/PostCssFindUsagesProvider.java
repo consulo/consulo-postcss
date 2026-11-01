@@ -20,7 +20,7 @@ import org.intellij.plugins.postcss.psi.PostCssCustomSelector;
 import org.intellij.plugins.postcss.psi.PostCssSimpleVariableDeclaration;
 
 /**
- * Its words scanner also builds the id index of PostCSS files (JetBrains: {@code PostCssIdIndexer}).
+ * Its words scanner also builds the id index of PostCSS files.
  */
 @ExtensionImpl
 public final class PostCssFindUsagesProvider implements FindUsagesProvider {

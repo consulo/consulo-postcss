@@ -5,9 +5,6 @@ import consulo.it.HeadlessProjectExtension;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-/**
- * Port of JetBrains' PostCssCustomMediaQuickFixTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssCustomMediaQuickFixTest {
 

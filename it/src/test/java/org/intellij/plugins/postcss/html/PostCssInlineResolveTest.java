@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The testInline of JetBrains' PostCssCustomMediaResolveTest and PostCssCustomSelectorResolveTest: PostCSS embedded into
- * HTML ({@code <style type="text/postcss">}).
+ * The inline resolve tests of custom media and custom selectors: PostCSS embedded into HTML
+ * ({@code <style type="text/postcss">}).
  */
 @ExtendWith(HeadlessProjectExtension.class)
 // the XML plugin can't load completely headless: XmlReferenceContributor extends a class of consulo.ide.impl, and its

@@ -18,8 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * JetBrains visits each {@code CssMediaFeature}; consulo-css keeps a media query list flat, so a media feature is a parenthesized
- * group of it, and {@code <=} / {@code >=} are a "&lt;" / "&gt;" token directly followed by "=".
+ * Checks the media ranges of each media feature. consulo-css keeps a media query list flat, so a media feature is a
+ * parenthesized group of it, and {@code <=} / {@code >=} are a "&lt;" / "&gt;" token directly followed by "=".
  */
 @ExtensionImpl
 public final class PostCssMediaRangeInspection extends PostCssBaseInspection {
@@ -93,7 +93,6 @@ public final class PostCssMediaRangeInspection extends PostCssBaseInspection {
 
     private record ComparisonOperator(PsiElement start, PsiElement end) {
         int direction() {
-            // JetBrains: getComparisonOperatorDirection()
             if (start.getNode().getElementType() == CssTokens.GT) {
                 return 1;
             }

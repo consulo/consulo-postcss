@@ -8,7 +8,7 @@ import consulo.ui.image.Image;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Replacement of JetBrains' {@code CssNamedItemPresentation}: name, file and icon of a named element.
+ * The name, file and icon of a named element.
  */
 final class PostCssNamedItemPresentation implements ItemPresentation {
     private final PsiNamedElement myElement;

@@ -18,9 +18,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-/**
- * Port of JetBrains' PostCssSimpleVarsTest.
- */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssSimpleVarsTest {
     /**

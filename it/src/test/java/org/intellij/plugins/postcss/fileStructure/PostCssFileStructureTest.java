@@ -24,9 +24,8 @@ import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Port of JetBrains' PostCssFileStructureTest. JetBrains checks the file structure popup with the alphabetical sorter
- * and all nodes expanded; here the structure view model is printed the same way (FileStructureTestUtil format: one space
- * of indent per level, '-' before an expandable node).
+ * Checks the file structure with the alphabetical sorter and all nodes expanded: the structure view model is printed
+ * in the FileStructureTestUtil format (one space of indent per level, '-' before an expandable node).
  */
 @ExtendWith(HeadlessProjectExtension.class)
 public class PostCssFileStructureTest {

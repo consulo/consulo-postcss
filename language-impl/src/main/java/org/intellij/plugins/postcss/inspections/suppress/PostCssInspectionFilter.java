@@ -10,9 +10,6 @@ import org.intellij.plugins.postcss.lexer.PostCssTokenTypes;
 import org.intellij.plugins.postcss.psi.PostCssPsiUtil;
 import org.intellij.plugins.postcss.psi.PostCssSimpleVariable;
 
-/**
- * JetBrains also switches off CssInvalidImportInspection and CssInvalidAtRuleInspection, which consulo-css doesn't have.
- */
 @ExtensionImpl
 public class PostCssInspectionFilter implements CssInspectionFilter {
     @Override

@@ -18,7 +18,6 @@ public class PostCssOneLineAtRuleInsertHandler implements InsertHandler<LookupEl
         }
     }
 
-    // JetBrains: CssEditorUtil.typeOrMove()
     private static void typeOrMove(Editor editor, char c) {
         int offset = editor.getCaretModel().getOffset();
         CharSequence text = editor.getDocument().getCharsSequence();
@@ -30,7 +29,6 @@ public class PostCssOneLineAtRuleInsertHandler implements InsertHandler<LookupEl
         }
     }
 
-    // JetBrains: CssEditorUtil.skipWhiteSpaces()
     private static int skipWhiteSpaces(Editor editor, int offset) {
         CharSequence text = editor.getDocument().getCharsSequence();
         int result = offset;

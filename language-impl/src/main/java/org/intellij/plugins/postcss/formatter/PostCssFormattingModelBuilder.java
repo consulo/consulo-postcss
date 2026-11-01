@@ -14,10 +14,9 @@ import org.intellij.plugins.postcss.PostCssLanguage;
 import org.jspecify.annotations.Nullable;
 
 /**
- * JetBrains extends the closed CSS formatter (CssFormattingExtension, CssRootBlock, CssSelectorBlock, CssPropertyBlock).
- * consulo-css has a single block class without spacing rules, so only the PostCSS rule that changes the result is kept:
- * consecutive simple variable declarations are placed on separate lines. The "no forced spaces around simple variables"
- * rules of the selector and property blocks are what consulo-css does anyway (no spacing).
+ * consulo-css has a single block class without spacing rules, so only the PostCSS rule that changes the result is
+ * applied: consecutive simple variable declarations are placed on separate lines. No spaces are forced around simple
+ * variables, which is what consulo-css does anyway (no spacing).
  */
 @ExtensionImpl
 public class PostCssFormattingModelBuilder extends CssFormattingModelBuilder {
@@ -32,7 +31,6 @@ public class PostCssFormattingModelBuilder extends CssFormattingModelBuilder {
         return PostCssLanguage.INSTANCE;
     }
 
-    // JetBrains: PostCssRootBlock
     private static final class PostCssFormattingBlock extends CssFormattingBlock {
         private final int myKeepBlankLines;
 
