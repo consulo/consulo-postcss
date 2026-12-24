@@ -43,7 +43,7 @@ public class CssAddPrefixQuickFix implements LocalQuickFix {
             return;
         }
         PsiFile file = parent.getContainingFile();
-        Document document = file == null ? null : PsiDocumentManager.getInstance(project).getDocument(file);
+        Document document = file == null ? null : file.getFileDocument();
         if (document == null) {
             return;
         }
