@@ -9,7 +9,7 @@ import consulo.language.codeStyle.CodeStyle;
 import consulo.language.editor.MultipleLangCommentProvider;
 import consulo.language.file.FileViewProvider;
 import consulo.language.psi.PsiFile;
-import org.intellij.plugins.postcss.settings.PostCssCodeStyleSettings;
+import org.intellij.plugins.postcss.settings.PostCssCodeStyle;
 import org.jspecify.annotations.Nullable;
 
 @ExtensionImpl
@@ -24,7 +24,7 @@ public class PostCssCommentProvider implements MultipleLangCommentProvider {
 
     @Override
     public @Nullable Commenter getLineCommenter(PsiFile file, Editor editor, Language lineStartLanguage, Language lineEndLanguage) {
-        if (CodeStyle.getCustomSettings(file, PostCssCodeStyleSettings.class).COMMENTS_INLINE_STYLE) {
+        if (CodeStyle.getSettings(file).getValues(PostCssLanguage.INSTANCE).get(PostCssCodeStyle.COMMENTS_INLINE_STYLE)) {
             return POST_CSS_COMMENTER;
         }
         return CSS_COMMENTER;

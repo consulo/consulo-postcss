@@ -1,0 +1,14 @@
+@custom-media --small-viewport (max-width: 30em);
+$space: 10px;
+
+.list {
+    color: red;
+
+    & .item {
+        margin: $space;
+    }
+
+    @media (--small-viewport) {
+        margin: 0;
+    }
+}

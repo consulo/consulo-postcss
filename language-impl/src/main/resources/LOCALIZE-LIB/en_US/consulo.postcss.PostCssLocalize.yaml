@@ -70,14 +70,8 @@ postcss.custom.media.query:
   text: "Custom media query"
 postcss.ampersand:
   text: "Ampersand"
-postcss.settings.comment.message:
-  text: "Line comment style:"
-postcss.settings.comment.inline:
-  text: "// c&omment"
-postcss.settings.comment.block:
-  text: "/* &comment */"
-postcss.settings.tab:
-  text: "PostCSS"
+code.style.comments.inline.style:
+  text: "Comment lines with //"
 inspections.unresolved.variable:
   text: "Cannot find variable {0}"
 parsing.error.term.expected:
