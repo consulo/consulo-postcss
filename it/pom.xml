@@ -138,6 +138,12 @@
             <version>${project.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- the injection support of the xml plugin is loaded with the application, jaxen is provided in the plugin and not inherited -->
+        <dependency>
+            <groupId>jaxen</groupId>
+            <artifactId>jaxen</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>consulo</groupId>
             <artifactId>consulo-util-xml-fast-reader</artifactId>
