@@ -1,10 +1,10 @@
 package org.intellij.plugins.postcss.inspections;
 
 import consulo.it.CodeInsightTestFixture;
+import consulo.it.HighlightFix;
 import consulo.language.editor.impl.internal.inspection.scheme.InspectionProfileImpl;
 import consulo.language.editor.inspection.InspectionTool;
 import consulo.language.editor.inspection.scheme.InspectionProjectProfileManager;
-import consulo.language.editor.intention.IntentionAction;
 import consulo.language.editor.rawHighlight.HighlightInfo;
 import consulo.language.psi.PsiDocumentManager;
 import consulo.project.Project;
@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Runs a PostCSS quick fix test: configureByFile, findSingleIntention(message), launchAction,
  * checkResultByFile(..._after.pcss). consulo-it has no editor, so the fixes registered on the highlighting at the caret
- * are invoked directly (inspection fixes are QuickFixWrapper, which doesn't use the editor).
+ * are applied without it.
  */
 final class PostCssQuickFixTestUtil {
     private PostCssQuickFixTestUtil() {
@@ -39,21 +39,21 @@ final class PostCssQuickFixTestUtil {
         int caret = fixture.getExpectedHighlightingData().getCaretOffset();
         String expectedText = PostCssTestUtils.toLocalizeKeyId(message);
 
-        List<IntentionAction> actions = new ArrayList<>();
+        List<HighlightFix> fixes = new ArrayList<>();
         for (HighlightInfo info : fixture.doHighlighting()) {
             if (info.getStartOffset() <= caret && caret <= info.getEndOffset()) {
-                info.forEachQuickFix((action, range) -> {
-                    if (action.getText().get().equals(expectedText) && !actions.contains(action)) {
-                        actions.add(action);
+                for (HighlightFix fix : fixture.getFixes(info)) {
+                    if (fix.getText().get().equals(expectedText) && !fixes.contains(fix)) {
+                        fixes.add(fix);
                     }
-                });
+                }
             }
         }
-        assertEquals(1, actions.size(), "intentions '" + message + "' at the caret: " + actions);
-        IntentionAction action = actions.get(0);
+        assertEquals(1, fixes.size(), "intentions '" + message + "' at the caret: " + fixes);
+        HighlightFix fix = fixes.get(0);
 
         project.getUIAccess().giveAndWait(() -> CommandProcessor.getInstance().newCommand().project(project).inWriteAction().run(() -> {
-            action.invoke(project, null, fixture.getFile());
+            fix.apply();
             PsiDocumentManager documentManager = PsiDocumentManager.getInstance(project);
             documentManager.doPostponedOperationsAndUnblockDocument(fixture.getDocument());
             documentManager.commitAllDocuments();
